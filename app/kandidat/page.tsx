@@ -1,19 +1,66 @@
 import type { Metadata } from "next";
-import { faktaKandidat } from "@/data/kandidat";
+import { faktaKandidat, faqKandidat } from "@/data/kandidat";
 import { Ikon } from "@/komponen/ikon";
 import { KakiHalaman } from "@/komponen/kaki-halaman";
 import { KepalaHalaman } from "@/komponen/kepala-halaman";
 import { KontenKandidat } from "@/komponen/konten-kandidat";
 
+const judulKandidat = "AQNESIA Recruitment | Peluang Karier Profesional";
+const deskripsiKandidat =
+  "Daftarkan profil profesional untuk peluang karier di perusahaan nasional dan multinasional.";
+
 export const metadata: Metadata = {
-  title: "AQNESIA Recruitment | Peluang Karier Profesional",
-  description:
-    "Daftarkan profil profesional untuk peluang karier di perusahaan nasional dan multinasional.",
+  title: judulKandidat,
+  description: deskripsiKandidat,
+  alternates: {
+    canonical: "/kandidat",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "https://pptks.aqnesia.com/kandidat",
+    siteName: "PT AQNESIA MULTI USAHA",
+    title: judulKandidat,
+    description: deskripsiKandidat,
+    images: [
+      {
+        url: "/assets/img/og-pt-aqnesia.png",
+        width: 1200,
+        height: 630,
+        alt: "PT AQNESIA MULTI USAHA",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: judulKandidat,
+    description: deskripsiKandidat,
+    images: ["/assets/img/og-pt-aqnesia.png"],
+  },
 };
 
 export default function HalamanKandidat() {
+  const skemaFaqKandidat = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqKandidat.map((item) => ({
+      "@type": "Question",
+      name: item.tanya,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.jawab,
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(skemaFaqKandidat).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
       <KepalaHalaman halamanAktif="kandidat" />
 
       <main>

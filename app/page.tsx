@@ -16,8 +16,56 @@ import {
 } from "@/data/perusahaan";
 
 export default function HalamanPerusahaan() {
+  const skemaJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EmploymentAgency",
+        "@id": "https://pptks.aqnesia.com/#organization",
+        name: "PT AQNESIA MULTI USAHA",
+        alternateName: "AQNESIA Recruitment",
+        url: "https://pptks.aqnesia.com/",
+        logo: "https://pptks.aqnesia.com/assets/logo/logo%20pt%20aqnesia%20multi%20usaha.png",
+        image: "https://pptks.aqnesia.com/assets/img/og-pt-aqnesia.png",
+        description:
+          "Mitra rekrutmen profesional dan penempatan tenaga kerja dalam negeri untuk perusahaan di seluruh Indonesia.",
+        telephone: "+622717468132",
+        email: "aqnesia.recruitment@gmail.com",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Jl. Dr. Moewardi No. 17, Purwosari, Laweyan",
+          addressLocality: "Surakarta",
+          addressRegion: "Jawa Tengah",
+          postalCode: "57142",
+          addressCountry: "ID",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "Indonesia",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqPerusahaan.map((item) => ({
+          "@type": "Question",
+          name: item.tanya,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.jawab,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(skemaJsonLd).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
       <KepalaHalaman halamanAktif="perusahaan" />
 
       <main>

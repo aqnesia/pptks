@@ -59,16 +59,18 @@ export function KepalaHalaman({ halamanAktif }: PropertiKepalaHalaman) {
     <header className="kepala-halaman">
       <div className="bungkus baris-nav">
         <Link
-          aria-label="AQNESIA Recruitment beranda"
+          aria-label="PT AQNESIA MULTI USAHA beranda"
           className="merek"
           href="/"
         >
-          <span aria-hidden="true" className="logo-kotak">
-            A
-          </span>
-          <span className="kata-merek">
-            AQNESIA<small>Recruitment</small>
-          </span>
+          <img
+            alt="PT AQNESIA MULTI USAHA"
+            className="logo-merek-gambar"
+            fetchPriority="high"
+            height={1119}
+            src="/assets/logo/logo%20pt%20aqnesia%20multi%20usaha.png"
+            width={2577}
+          />
         </Link>
 
         <nav
