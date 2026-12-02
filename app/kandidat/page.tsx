@@ -34,7 +34,7 @@ export default function HalamanKandidat() {
                 <a className="tombol tombol-utama" href="#daftar">
                   Daftarkan Profil Anda →
                 </a>
-                <a className="tombol tombol-garis" href="#peluang">
+                <a className="tombol tombol-hantu" href="#peluang">
                   Lihat Peluang Karier
                 </a>
               </div>

@@ -54,7 +54,7 @@ export function KontenKandidat() {
         </div>
       </section>
 
-      <section className="seksi seksi-pembatas" id="peluang">
+      <section className="seksi seksi-alt" id="peluang">
         <div className="bungkus">
           <div className="kepala-seksi">
             <div className="eyebrow">Peluang Karier</div>
@@ -78,7 +78,7 @@ export function KontenKandidat() {
         </div>
       </section>
 
-      <section className="seksi seksi-pembatas">
+      <section className="seksi">
         <div className="bungkus belah-dua">
           <div className="bingkai-foto">
             <img
@@ -114,7 +114,7 @@ export function KontenKandidat() {
         </div>
       </section>
 
-      <section className="seksi seksi-pembatas" id="proses">
+      <section className="seksi seksi-alt" id="proses">
         <div className="bungkus">
           <div className="kepala-seksi">
             <div className="eyebrow">Proses Kandidat</div>
@@ -131,7 +131,7 @@ export function KontenKandidat() {
         </div>
       </section>
 
-      <section className="seksi seksi-pembatas" id="faq">
+      <section className="seksi" id="faq">
         <div className="bungkus faq">
           <div className="kepala-seksi">
             <div className="eyebrow">FAQ</div>
@@ -176,7 +176,7 @@ export function KontenKandidat() {
         </div>
       </section>
 
-      <section className="seksi seksi-pembatas" id="privasi">
+      <section className="seksi seksi-alt" id="privasi">
         <div className="bungkus faq">
           <div className="kepala-seksi">
             <div className="eyebrow">Privasi</div>

@@ -39,7 +39,7 @@ export default function HalamanPerusahaan() {
                 <a className="tombol tombol-utama" href="#kontak">
                   Cari Kandidat →
                 </a>
-                <a className="tombol tombol-garis" href="#layanan">
+                <a className="tombol tombol-hantu" href="#layanan">
                   Jelajahi Layanan
                 </a>
               </div>
@@ -114,7 +114,7 @@ export default function HalamanPerusahaan() {
           </div>
         </section>
 
-        <section className="seksi seksi-pembatas" id="tentang">
+        <section className="seksi seksi-alt" id="tentang">
           <div className="bungkus belah-dua">
             <div className="bingkai-foto">
               <img
@@ -151,7 +151,7 @@ export default function HalamanPerusahaan() {
           </div>
         </section>
 
-        <section className="seksi seksi-pembatas" id="level-jabatan">
+        <section className="seksi" id="level-jabatan">
           <div className="bungkus">
             <div className="kepala-seksi">
               <div className="eyebrow">Level Jabatan</div>
@@ -165,7 +165,7 @@ export default function HalamanPerusahaan() {
           </div>
         </section>
 
-        <section className="seksi seksi-pembatas" id="industri">
+        <section className="seksi seksi-alt" id="industri">
           <div className="bungkus">
             <div className="kepala-seksi">
               <div className="eyebrow">Cakupan Industri</div>
@@ -198,7 +198,7 @@ export default function HalamanPerusahaan() {
           </div>
         </section>
 
-        <section className="seksi seksi-pembatas" id="multibahasa">
+        <section className="seksi" id="multibahasa">
           <div className="bungkus belah-dua">
             <div>
               <div className="kepala-seksi">
@@ -232,7 +232,7 @@ export default function HalamanPerusahaan() {
 
         <section
           aria-labelledby="proses-heading"
-          className="seksi seksi-pembatas"
+          className="seksi seksi-alt"
           id="proses"
         >
           <div className="bungkus">
@@ -305,7 +305,7 @@ export default function HalamanPerusahaan() {
 
         <BagianPartner />
 
-        <section className="seksi seksi-pembatas" id="faq">
+        <section className="seksi" id="faq">
           <div className="bungkus faq">
             <div className="kepala-seksi">
               <div className="eyebrow">FAQ</div>

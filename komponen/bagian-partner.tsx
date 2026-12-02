@@ -58,7 +58,7 @@ export function BagianPartner() {
   return (
     <section
       aria-labelledby="judul-partner"
-      className="seksi seksi-pembatas"
+      className="seksi"
       id="partner"
     >
       <div className="bungkus">
