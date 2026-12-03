@@ -184,21 +184,35 @@ p {
   flex-shrink: 0;
 }
 
-.logo-merek-gambar {
-  height: 46px;
-  width: auto;
-  display: block;
+.logo-ikon-merek {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
-.merek-kaki-kotak {
+.kaki-halaman .logo-ikon-merek {
   background: var(--white);
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 3px;
 }
 
-.merek-kaki-kotak .logo-merek-gambar {
-  height: 50px;
+.kata-merek {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.kata-merek small {
+  display: block;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  margin-top: 5px;
+  color: var(--muted);
 }
 
 .nav-utama {
@@ -1583,12 +1597,13 @@ textarea {
     flex-basis: 22px;
   }
 
-  .logo-merek-gambar {
-    height: 34px;
+  .logo-ikon-merek {
+    width: 30px;
+    height: 30px;
   }
 
-  .merek-kaki-kotak .logo-merek-gambar {
-    height: 42px;
+  .kata-merek {
+    font-size: 16px;
   }
 
   .aksi-header {

@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     description: deskripsiKandidat,
     images: [
       {
-        url: "/assets/img/og-pt-aqnesia.png",
+        url: "/assets/img/og-pptks.png",
         width: 1200,
         height: 630,
-        alt: "PT AQNESIA MULTI USAHA",
+        alt: "Logo AQNESIA Recruitment",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: judulKandidat,
     description: deskripsiKandidat,
-    images: ["/assets/img/og-pt-aqnesia.png"],
+    images: ["/assets/img/og-pptks.png"],
   },
 };
 

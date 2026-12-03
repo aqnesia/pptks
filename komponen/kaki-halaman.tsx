@@ -7,18 +7,22 @@ export function KakiHalaman() {
         <div className="grid-kaki">
           <div>
             <Link
-              aria-label="PT AQNESIA MULTI USAHA beranda"
-              className="merek merek-kaki-kotak"
+              aria-label="AQNESIA Recruitment beranda"
+              className="merek"
               href="/"
             >
               <img
-                alt="PT AQNESIA MULTI USAHA"
-                className="logo-merek-gambar"
-                height={1119}
+                alt=""
+                aria-hidden="true"
+                className="logo-ikon-merek"
+                height={1600}
                 loading="lazy"
-                src="/assets/logo/logo%20pt%20aqnesia%20multi%20usaha.png"
-                width={2577}
+                src="/assets/logo/logo%20pptks.jpeg"
+                width={1600}
               />
+              <span className="kata-merek">
+                AQNESIA<small>Recruitment</small>
+              </span>
             </Link>
             <p>
               Layanan rekrutmen dan penempatan tenaga kerja dalam negeri oleh PT
