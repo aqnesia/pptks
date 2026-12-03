@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import {
+  BATAS_KOLOM,
+  POLA_EMAIL,
+  POLA_RENTANG_RUPIAH,
+  POLA_TELEPON,
+  rapikanRentangRupiah,
+} from "@/data/validasi-formulir";
 
 type JenisFormulir = "perusahaan" | "kandidat";
 
@@ -7,46 +14,112 @@ interface DefinisiKolom {
   kunci: string;
   label: string;
   wajib?: boolean;
-  maks?: number;
+  maks: number;
 }
 
 const kolomPerusahaan: DefinisiKolom[] = [
-  { kunci: "company", label: "Nama Perusahaan", wajib: true, maks: 150 },
-  { kunci: "pic", label: "Nama PIC", wajib: true, maks: 120 },
-  { kunci: "email", label: "Email Perusahaan", wajib: true, maks: 160 },
-  { kunci: "phone", label: "Nomor Telepon", wajib: true, maks: 40 },
-  { kunci: "position", label: "Posisi Dibutuhkan", wajib: true, maks: 150 },
-  { kunci: "count", label: "Jumlah Kebutuhan", wajib: true, maks: 20 },
-  { kunci: "location", label: "Lokasi Kerja", wajib: true, maks: 120 },
-  { kunci: "level", label: "Level Jabatan", wajib: true, maks: 60 },
-  { kunci: "salary", label: "Rentang Gaji", maks: 80 },
-  { kunci: "language", label: "Bahasa Asing", maks: 120 },
-  { kunci: "note", label: "Deskripsi Kebutuhan", maks: 2000 },
+  {
+    kunci: "company",
+    label: "Nama Perusahaan",
+    wajib: true,
+    maks: BATAS_KOLOM.perusahaan,
+  },
+  { kunci: "pic", label: "Nama PIC", wajib: true, maks: BATAS_KOLOM.pic },
+  {
+    kunci: "email",
+    label: "Email Perusahaan",
+    wajib: true,
+    maks: BATAS_KOLOM.email,
+  },
+  {
+    kunci: "phone",
+    label: "Nomor Telepon",
+    wajib: true,
+    maks: BATAS_KOLOM.teleponMaks,
+  },
+  {
+    kunci: "position",
+    label: "Posisi Dibutuhkan",
+    wajib: true,
+    maks: BATAS_KOLOM.posisi,
+  },
+  {
+    kunci: "count",
+    label: "Jumlah Kebutuhan",
+    wajib: true,
+    maks: BATAS_KOLOM.jumlah,
+  },
+  {
+    kunci: "location",
+    label: "Lokasi Kerja",
+    wajib: true,
+    maks: BATAS_KOLOM.lokasi,
+  },
+  {
+    kunci: "level",
+    label: "Level Jabatan",
+    wajib: true,
+    maks: BATAS_KOLOM.level,
+  },
+  { kunci: "salary", label: "Rentang Gaji", maks: BATAS_KOLOM.gaji },
+  { kunci: "language", label: "Bahasa Asing", maks: BATAS_KOLOM.bahasa },
+  {
+    kunci: "note",
+    label: "Deskripsi Kebutuhan",
+    maks: BATAS_KOLOM.deskripsi,
+  },
 ];
 
 const kolomKandidat: DefinisiKolom[] = [
-  { kunci: "name", label: "Nama Lengkap", wajib: true, maks: 120 },
-  { kunci: "email", label: "Email", wajib: true, maks: 160 },
-  { kunci: "phone", label: "Nomor Telepon", wajib: true, maks: 40 },
-  { kunci: "city", label: "Domisili", wajib: true, maks: 120 },
-  { kunci: "field", label: "Bidang Keahlian", wajib: true, maks: 100 },
-  { kunci: "position", label: "Posisi Diminati", wajib: true, maks: 150 },
-  { kunci: "experience", label: "Pengalaman Kerja", wajib: true, maks: 60 },
-  { kunci: "salary", label: "Ekspektasi Gaji", maks: 80 },
-  { kunci: "language", label: "Bahasa Asing", maks: 120 },
-  { kunci: "notes", label: "Ringkasan Profil", maks: 2000 },
+  {
+    kunci: "name",
+    label: "Nama Lengkap",
+    wajib: true,
+    maks: BATAS_KOLOM.namaLengkap,
+  },
+  { kunci: "email", label: "Email", wajib: true, maks: BATAS_KOLOM.email },
+  {
+    kunci: "phone",
+    label: "Nomor Telepon",
+    wajib: true,
+    maks: BATAS_KOLOM.teleponMaks,
+  },
+  { kunci: "city", label: "Domisili", wajib: true, maks: BATAS_KOLOM.lokasi },
+  {
+    kunci: "field",
+    label: "Bidang Keahlian",
+    wajib: true,
+    maks: BATAS_KOLOM.bidang,
+  },
+  {
+    kunci: "position",
+    label: "Posisi Diminati",
+    wajib: true,
+    maks: BATAS_KOLOM.posisi,
+  },
+  {
+    kunci: "experience",
+    label: "Pengalaman Kerja",
+    wajib: true,
+    maks: BATAS_KOLOM.pengalaman,
+  },
+  { kunci: "salary", label: "Ekspektasi Gaji", maks: BATAS_KOLOM.gaji },
+  { kunci: "language", label: "Bahasa Asing", maks: BATAS_KOLOM.bahasa },
+  {
+    kunci: "notes",
+    label: "Ringkasan Profil",
+    maks: BATAS_KOLOM.deskripsi,
+  },
 ];
 
-const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function bersihkanBaris(nilai: unknown, maks = 200): string {
+function bersihkanBaris(nilai: unknown): string {
   if (typeof nilai !== "string") return "";
-  return nilai.replace(/[\r\n]+/g, " ").trim().slice(0, maks);
+  return nilai.replace(/[\r\n]+/g, " ").trim();
 }
 
-function bersihkanTeks(nilai: unknown, maks = 2000): string {
+function bersihkanTeks(nilai: unknown): string {
   if (typeof nilai !== "string") return "";
-  return nilai.trim().slice(0, maks);
+  return nilai.trim();
 }
 
 function escapeHtml(teks: string): string {
@@ -90,10 +163,114 @@ async function verifikasiRecaptcha(token: string): Promise<{
   return { lolos: Boolean(hasil.success), konfigurasiAda: true };
 }
 
+const BATAS_BODY_BYTE = 16384;
+const JENDELA_RATE_LIMIT_MS = 60_000;
+const MAKS_PERMINTAAN_PER_JENDELA = 5;
+
+const catatanRateLimit = new Map<string, { jumlah: number; resetPada: number }>();
+
+function ambilIpKlien(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const ipPertama = forwarded.split(",")[0]?.trim();
+    if (ipPertama) return ipPertama;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "tidak-diketahui";
+}
+
+function periksaBatasPermintaan(ip: string): {
+  diizinkan: boolean;
+  tungguDetik: number;
+} {
+  const sekarang = Date.now();
+
+  if (catatanRateLimit.size > 1000) {
+    for (const [kunci, data] of catatanRateLimit.entries()) {
+      if (data.resetPada <= sekarang) {
+        catatanRateLimit.delete(kunci);
+      }
+    }
+  }
+
+  const entri = catatanRateLimit.get(ip);
+  if (!entri || entri.resetPada <= sekarang) {
+    catatanRateLimit.set(ip, {
+      jumlah: 1,
+      resetPada: sekarang + JENDELA_RATE_LIMIT_MS,
+    });
+    return { diizinkan: true, tungguDetik: 0 };
+  }
+
+  if (entri.jumlah >= MAKS_PERMINTAAN_PER_JENDELA) {
+    const sisaDetik = Math.max(
+      1,
+      Math.ceil((entri.resetPada - sekarang) / 1000)
+    );
+    return { diizinkan: false, tungguDetik: sisaDetik };
+  }
+
+  entri.jumlah += 1;
+  return { diizinkan: true, tungguDetik: 0 };
+}
+
+function periksaAsalPermintaan(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+
+  try {
+    const urlOrigin = new URL(origin);
+    const host =
+      request.headers.get("x-forwarded-host") || request.headers.get("host");
+    if (host && urlOrigin.host === host) {
+      return true;
+    }
+    return urlOrigin.origin === "https://pptks.aqnesia.com";
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
+  if (!periksaAsalPermintaan(request)) {
+    return NextResponse.json(
+      { ok: false, pesan: "Permintaan ditolak karena asal domain tidak valid." },
+      { status: 403 }
+    );
+  }
+
+  const ipKlien = ambilIpKlien(request);
+  const batas = periksaBatasPermintaan(ipKlien);
+  if (!batas.diizinkan) {
+    return NextResponse.json(
+      {
+        ok: false,
+        pesan: `Terlalu banyak percobaan pengiriman. Silakan coba lagi dalam ${batas.tungguDetik} detik.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(batas.tungguDetik) },
+      }
+    );
+  }
+
+  const panjangHeader = Number(request.headers.get("content-length") || "0");
+  if (Number.isFinite(panjangHeader) && panjangHeader > BATAS_BODY_BYTE) {
+    return NextResponse.json(
+      { ok: false, pesan: "Ukuran data permintaan terlalu besar." },
+      { status: 413 }
+    );
+  }
+
   let badan: Record<string, unknown>;
   try {
-    badan = (await request.json()) as Record<string, unknown>;
+    const teksMentah = await request.text();
+    if (teksMentah.length > BATAS_BODY_BYTE) {
+      return NextResponse.json(
+        { ok: false, pesan: "Ukuran data permintaan terlalu besar." },
+        { status: 413 }
+      );
+    }
+    badan = JSON.parse(teksMentah) as Record<string, unknown>;
   } catch {
     return NextResponse.json(
       { ok: false, pesan: "Format data permintaan tidak valid." },
@@ -102,7 +279,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot anti-bot: jika terisi bot, abaikan diam-diam
-  if (bersihkanBaris(badan.website, 100)) {
+  if (bersihkanBaris(badan.website)) {
     return NextResponse.json({
       ok: true,
       pesan: "Permintaan berhasil dikirim.",
@@ -117,7 +294,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const recaptchaToken = bersihkanTeks(badan.recaptchaToken, 4096);
+  const recaptchaToken = bersihkanTeks(badan.recaptchaToken).slice(0, 4096);
   if (!recaptchaToken) {
     return NextResponse.json(
       {
@@ -138,9 +315,13 @@ export async function POST(request: Request) {
 
   for (const kolom of daftarKolom) {
     const adalahCatatan = kolom.kunci === "note" || kolom.kunci === "notes";
-    const nilai = adalahCatatan
-      ? bersihkanTeks(dataMentah[kolom.kunci], kolom.maks)
-      : bersihkanBaris(dataMentah[kolom.kunci], kolom.maks);
+    let nilai = adalahCatatan
+      ? bersihkanTeks(dataMentah[kolom.kunci])
+      : bersihkanBaris(dataMentah[kolom.kunci]);
+
+    if (kolom.kunci === "salary") {
+      nilai = rapikanRentangRupiah(nilai);
+    }
 
     if (kolom.wajib && !nilai) {
       return NextResponse.json(
@@ -149,13 +330,59 @@ export async function POST(request: Request) {
       );
     }
 
+    if (nilai.length > kolom.maks) {
+      return NextResponse.json(
+        {
+          ok: false,
+          pesan: `Kolom "${kolom.label}" maksimal ${kolom.maks} karakter.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    if (kolom.kunci === "phone" && !POLA_TELEPON.test(nilai)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          pesan:
+            "Nomor telepon wajib angka 8 sampai 14 digit.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (
+      kolom.kunci === "count" &&
+      (!/^\d{1,5}$/.test(nilai) || Number(nilai) < 1)
+    ) {
+      return NextResponse.json(
+        { ok: false, pesan: "Jumlah kebutuhan minimal 1." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      kolom.kunci === "salary" &&
+      nilai &&
+      !POLA_RENTANG_RUPIAH.test(nilai)
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          pesan:
+            "Format gaji harus dalam Rupiah, contoh: Rp. 18.000.000 atau Rp. 10.000.000 - Rp. 18.000.000.",
+        },
+        { status: 400 }
+      );
+    }
+
     nilaiTervalidasi.push({ label: kolom.label, nilai: nilai || "-" });
   }
 
-  const emailPengirim = bersihkanBaris(dataMentah.email, 160);
-  if (!polaEmail.test(emailPengirim)) {
+  const emailPengirim = bersihkanBaris(dataMentah.email);
+  if (!POLA_EMAIL.test(emailPengirim)) {
     return NextResponse.json(
-      { ok: false, pesan: "Format alamat email tidak valid." },
+      { ok: false, pesan: "Format alamat email tidak valid (wajib menggunakan @)." },
       { status: 400 }
     );
   }
@@ -214,8 +441,8 @@ export async function POST(request: Request) {
 
   const subjek =
     jenis === "perusahaan"
-      ? `Permintaan Rekrutmen - ${bersihkanBaris(dataMentah.company, 100)}`
-      : `Pendaftaran Kandidat - ${bersihkanBaris(dataMentah.name, 100)}`;
+      ? `Permintaan Rekrutmen - ${bersihkanBaris(dataMentah.company).slice(0, 100)}`
+      : `Pendaftaran Kandidat - ${bersihkanBaris(dataMentah.name).slice(0, 100)}`;
 
   const isiTeks = nilaiTervalidasi
     .map((item) => `${item.label}: ${item.nilai}`)

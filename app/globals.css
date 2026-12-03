@@ -258,8 +258,17 @@ p {
 }
 
 .recaptcha-wadah {
-  min-height: 78px;
+  min-height: 84px;
   overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.penghitung-karakter {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .tombol-utama {

@@ -2,6 +2,15 @@
 
 import type { FormEvent, RefObject } from "react";
 import { useCallback, useState } from "react";
+import {
+  BATAS_KOLOM,
+  bersihkanInputTelepon,
+  formatInputRentangRupiah,
+  POLA_EMAIL,
+  POLA_RENTANG_RUPIAH,
+  POLA_TELEPON,
+  rapikanRentangRupiah,
+} from "@/data/validasi-formulir";
 import { kirimDataFormulir } from "./kirim-formulir-klien";
 import { RecaptchaV2 } from "./recaptcha-v2";
 
@@ -16,6 +25,9 @@ export function FormulirKandidat({
   onUbahPosisi,
   inputPosisiRef,
 }: PropertiFormulirKandidat) {
+  const [telepon, setTelepon] = useState("");
+  const [gaji, setGaji] = useState("");
+  const [catatan, setCatatan] = useState("");
   const [status, setStatus] = useState("");
   const [galat, setGalat] = useState("");
   const [sedangMengirim, setSedangMengirim] = useState(false);
@@ -33,12 +45,48 @@ export function FormulirKandidat({
 
     if (!formulir.checkValidity()) {
       const elemenSalah = formulir.querySelector<HTMLElement>(":invalid");
-      setGalat(
-        "Mohon lengkapi semua kolom wajib dan centang persetujuan privasi."
-      );
+      let pesanSalah =
+        "Mohon lengkapi semua kolom wajib dan centang persetujuan privasi.";
+
+      if (elemenSalah?.id === "email") {
+        pesanSalah = "Format email tidak valid (wajib menggunakan @).";
+      } else if (elemenSalah?.id === "phone") {
+        pesanSalah = "Nomor telepon wajib angka 8 sampai 14 digit.";
+      }
+
+      setGalat(pesanSalah);
       setStatus("");
       elemenSalah?.focus();
       return;
+    }
+
+    const emailNilai =
+      formulir.querySelector<HTMLInputElement>("#email")?.value.trim() || "";
+    if (!POLA_EMAIL.test(emailNilai)) {
+      setGalat("Format email tidak valid (wajib menggunakan @).");
+      setStatus("");
+      formulir.querySelector<HTMLInputElement>("#email")?.focus();
+      return;
+    }
+
+    if (!POLA_TELEPON.test(telepon)) {
+      setGalat("Nomor telepon wajib angka 8 sampai 14 digit.");
+      setStatus("");
+      formulir.querySelector<HTMLInputElement>("#phone")?.focus();
+      return;
+    }
+
+    const gajiBersih = rapikanRentangRupiah(gaji);
+    if (gajiBersih && !POLA_RENTANG_RUPIAH.test(gajiBersih)) {
+      setGalat(
+        "Format ekspektasi gaji harus dalam Rupiah, contoh: Rp. 18.000.000."
+      );
+      setStatus("");
+      formulir.querySelector<HTMLInputElement>("#salary")?.focus();
+      return;
+    }
+    if (gajiBersih !== gaji) {
+      setGaji(gajiBersih);
     }
 
     if (!recaptchaToken) {
@@ -64,6 +112,9 @@ export function FormulirKandidat({
         setStatus(hasil.pesan);
         formulir.reset();
         onUbahPosisi("");
+        setTelepon("");
+        setGaji("");
+        setCatatan("");
         setResetCaptcha((nilai) => nilai + 1);
       } else {
         setGalat(hasil.pesan);
@@ -89,6 +140,9 @@ export function FormulirKandidat({
         aria-labelledby="judul-daftar-kandidat"
         className="grid-formulir"
         noValidate
+        onChange={() => {
+          if (galat) setGalat("");
+        }}
         onSubmit={tanganiKirim}
       >
         <div aria-hidden="true" className="tersembunyi-visual">
@@ -107,6 +161,7 @@ export function FormulirKandidat({
           <input
             autoComplete="name"
             id="name"
+            maxLength={BATAS_KOLOM.namaLengkap}
             name="name"
             placeholder="Nama lengkap"
             required
@@ -121,6 +176,7 @@ export function FormulirKandidat({
             autoComplete="email"
             autoCorrect="off"
             id="email"
+            maxLength={BATAS_KOLOM.email}
             name="email"
             placeholder="nama@email.com"
             required
@@ -134,11 +190,18 @@ export function FormulirKandidat({
           <input
             autoComplete="tel"
             id="phone"
-            inputMode="tel"
+            inputMode="numeric"
+            maxLength={BATAS_KOLOM.teleponMaks}
+            minLength={BATAS_KOLOM.teleponMin}
             name="phone"
+            pattern="\d{8,14}"
             placeholder="08..."
             required
             type="tel"
+            value={telepon}
+            onChange={(event) =>
+              setTelepon(bersihkanInputTelepon(event.target.value))
+            }
           />
         </div>
 
@@ -147,6 +210,7 @@ export function FormulirKandidat({
           <input
             autoComplete="address-level2"
             id="city"
+            maxLength={BATAS_KOLOM.lokasi}
             name="city"
             placeholder="Kota / Kabupaten"
             required
@@ -180,6 +244,7 @@ export function FormulirKandidat({
           <input
             ref={inputPosisiRef}
             id="position"
+            maxLength={BATAS_KOLOM.posisi}
             name="position"
             placeholder="Contoh: HR Supervisor"
             required
@@ -206,9 +271,18 @@ export function FormulirKandidat({
           <label htmlFor="salary">Ekspektasi gaji (opsional)</label>
           <input
             id="salary"
+            inputMode="text"
+            maxLength={BATAS_KOLOM.gaji}
             name="salary"
-            placeholder="Rp..."
+            placeholder="Rp. 18.000.000"
             type="text"
+            value={gaji}
+            onBlur={() => setGaji((sebelum) => rapikanRentangRupiah(sebelum))}
+            onChange={(event) =>
+              setGaji((sebelum) =>
+                formatInputRentangRupiah(event.target.value, sebelum)
+              )
+            }
           />
         </div>
 
@@ -216,6 +290,7 @@ export function FormulirKandidat({
           <label htmlFor="language">Bahasa asing (opsional)</label>
           <input
             id="language"
+            maxLength={BATAS_KOLOM.bahasa}
             name="language"
             placeholder="Bahasa dan tingkat kemampuan"
             type="text"
@@ -225,10 +300,17 @@ export function FormulirKandidat({
         <div className="penuh">
           <label htmlFor="notes">Ringkasan profil (opsional)</label>
           <textarea
+            aria-describedby="hitung-notes"
             id="notes"
+            maxLength={BATAS_KOLOM.deskripsi}
             name="notes"
             placeholder="Keahlian utama, pengalaman, dan aspirasi karier"
+            value={catatan}
+            onChange={(event) => setCatatan(event.target.value)}
           />
+          <div className="penghitung-karakter" id="hitung-notes">
+            {catatan.length} / {BATAS_KOLOM.deskripsi} karakter
+          </div>
         </div>
 
         <p className="penuh catatan-formulir">
