@@ -187,15 +187,9 @@ p {
 .logo-ikon-merek {
   width: 38px;
   height: 38px;
-  border-radius: 9px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-}
-
-.kaki-halaman .logo-ikon-merek {
-  background: var(--white);
-  padding: 3px;
 }
 
 .kata-merek {

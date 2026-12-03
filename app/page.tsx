@@ -25,7 +25,7 @@ export default function HalamanPerusahaan() {
         name: "PT AQNESIA MULTI USAHA",
         alternateName: "AQNESIA Recruitment",
         url: "https://pptks.aqnesia.com/",
-        logo: "https://pptks.aqnesia.com/assets/logo/logo%20pptks.jpeg",
+        logo: "https://pptks.aqnesia.com/assets/logo/logo-pptks.png",
         image: "https://pptks.aqnesia.com/assets/img/og-pptks.png",
         description:
           "Mitra rekrutmen profesional dan penempatan tenaga kerja dalam negeri untuk perusahaan di seluruh Indonesia.",

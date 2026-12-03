@@ -68,9 +68,9 @@ export function KepalaHalaman({ halamanAktif }: PropertiKepalaHalaman) {
             aria-hidden="true"
             className="logo-ikon-merek"
             fetchPriority="high"
-            height={1600}
-            src="/assets/logo/logo%20pptks.jpeg"
-            width={1600}
+            height={1638}
+            src="/assets/logo/logo-pptks.png"
+            width={1638}
           />
           <span className="kata-merek">
             AQNESIA<small>Recruitment</small>

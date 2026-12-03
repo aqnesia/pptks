@@ -15,10 +15,10 @@ export function KakiHalaman() {
                 alt=""
                 aria-hidden="true"
                 className="logo-ikon-merek"
-                height={1600}
+                height={1638}
                 loading="lazy"
-                src="/assets/logo/logo%20pptks.jpeg"
-                width={1600}
+                src="/assets/logo/logo-pptks.png"
+                width={1638}
               />
               <span className="kata-merek">
                 AQNESIA<small>Recruitment</small>
